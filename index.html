@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollaNote – Quảng cáo</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B5B;
+    --peach: #FFB085;
+    --mint: #5ECFB1;
+    --lavender: #B57BFF;
+    --cream: #FFF8F0;
+    --dark: #1A1A2E;
+    --yellow: #FFD166;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #FFD6CC 0%, #E8C4FF 50%, #C4E8FF 100%);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255,107,91,.25) 0%, transparent 55%),
+                radial-gradient(circle at 80% 20%, rgba(181,123,255,.25) 0%, transparent 55%);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    position: relative;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, #FF6B5B, #B57BFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #555;
+    font-weight: 600;
+    position: relative;
+  }
+  .hero-img {
+    margin-top: 24px;
+    font-size: 80px;
+    line-height: 1;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,.15));
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 28px 20px; }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── FEATURE CARDS ── */
+  .features { display: flex; flex-direction: column; gap: 12px; }
+  .feat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    border-left: 4px solid var(--coral);
+    transition: transform .2s;
+  }
+  .feat-card:nth-child(2) { border-color: var(--lavender); }
+  .feat-card:nth-child(3) { border-color: var(--mint); }
+  .feat-card:nth-child(4) { border-color: var(--peach); }
+  .feat-card:nth-child(5) { border-color: var(--yellow); }
+  .feat-card:nth-child(6) { border-color: #FF85A1; }
+  .feat-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .feat-text strong { display: block; font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+  .feat-text span { font-size: 13px; color: #666; line-height: 1.4; }
+
+  /* ── DIVIDER ── */
+  .wave-divider {
+    width: 100%; height: 40px;
+    background: linear-gradient(135deg, #FFD6CC, #E8C4FF);
+    clip-path: ellipse(55% 100% at 50% 0%);
+    margin-bottom: -1px;
+  }
+
+  /* ── PRICING ── */
+  .pricing-section {
+    background: linear-gradient(135deg, #1A1A2E, #2D1B69);
+    color: #fff;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-section::before {
+    content: '✦';
+    position: absolute; top: 12px; right: 20px;
+    font-size: 40px; opacity: .08; color: #fff;
+  }
+  .pricing-section::after {
+    content: '✦';
+    position: absolute; bottom: 12px; left: 20px;
+    font-size: 60px; opacity: .06; color: #fff;
+  }
+  .pricing-label {
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; opacity: .6; margin-bottom: 8px;
+  }
+  .old-price {
+    font-size: 18px; text-decoration: line-through; opacity: .45; margin-bottom: 4px;
+  }
+  .new-price {
+    font-family: 'Baloo 2', cursive;
+    font-size: 56px; font-weight: 800; line-height: 1;
+    background: linear-gradient(135deg, var(--yellow), var(--coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .new-price-sub {
+    font-size: 13px; opacity: .6; margin-top: 4px; margin-bottom: 20px;
+  }
+  .discount-tag {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-size: 13px; font-weight: 800;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 20px;
+  }
+
+  /* ── BONUS BOX ── */
+  .bonus-box {
+    background: rgba(255,255,255,.08);
+    border: 1.5px solid rgba(255,255,255,.2);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .bonus-box .bonus-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px; font-weight: 800; margin-bottom: 10px;
+    color: var(--yellow);
+  }
+  .brush-list {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  .brush-chip {
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px; font-weight: 700;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  /* ── CTA ── */
+  .promo-code {
+    background: rgba(255,255,255,.1);
+    border: 2px dashed rgba(255,255,255,.4);
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px; font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    margin-bottom: 20px;
+  }
+  .cta-btn {
+    display: block;
+    background: linear-gradient(135deg, var(--coral), #FF3CAC);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 19px; font-weight: 800;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(255,60,172,.4);
+    animation: pulse 2s infinite;
+    letter-spacing: .5px;
+  }
+  .cta-note {
+    font-size: 11px; opacity: .5; margin-top: 10px;
+  }
+
+  /* ── URGENCY ── */
+  .urgency {
+    background: #FFF8F0;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .urgency p {
+    font-size: 13px; color: #888; line-height: 1.6;
+  }
+  .urgency strong { color: var(--coral); }
+
+  /* ── SOCIAL PROOF ── */
+  .social-proof {
+    background: #fff;
+    padding: 20px 20px 8px;
+  }
+  .stars { color: var(--yellow); font-size: 18px; letter-spacing: 2px; }
+  .review-text {
+    font-size: 13px; color: #555; font-style: italic;
+    margin: 8px 0; line-height: 1.5;
+  }
+  .reviewer { font-size: 12px; font-weight: 700; color: var(--lavender); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,.4);
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🔥 Deal độc quyền – Có hạn!</div>
+  <h1>App ghi chú<br><span>số 1 cho iPad</span><br>giờ chỉ còn</h1>
+  <p class="hero-sub">Bạn học vlog đẹp bắt đầu từ đây 📚✨</p>
+  <div class="hero-img">📓</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <p class="section-title">✨ CollaNote có gì mà ai cũng mê?</p>
+  <div class="features">
+    <div class="feat-card">
+      <div class="feat-icon">🌗</div>
+      <div class="feat-text">
+        <strong>Dark &amp; Light mode cực đẹp</strong>
+        <span>Ghi chú một lần, lung linh ở cả hai chế độ. Mắt không bị mỏi dù học khuya đến 2 giờ sáng.</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🖊️</div>
+      <div class="feat-text">
+        <strong>25+ loại bút siêu đỉnh</strong>
+        <span>Từ bút bi, bút lông, màu nước đến thư pháp Trung Hoa &amp; cầu vồng 3D – note đẹp như nghệ sĩ.</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌍</div>
+      <div class="feat-text">
+        <strong>Học ngoại ngữ với công cụ Dịch</strong>
+        <span>Dịch sang 123+ ngôn ngữ ngay trong trang note. Học IELTS, Tiếng Đức, Nhật... trong một app.</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📅</div>
+      <div class="feat-text">
+        <strong>Lập kế hoạch + Web widget + PDF link</strong>
+        <span>Weekly planner siêu cute, nhúng YouTube hay web vào thẳng trang ghi chú.</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🤝</div>
+      <div class="feat-text">
+        <strong>Cộng tác trực tuyến thời gian thực</strong>
+        <span>Học nhóm, dạy kèm hay brainstorm cùng bạn bè khắp thế giới – ngay trên một trang note chung.</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📸</div>
+      <div class="feat-text">
+        <strong>Scan tài liệu giấy</strong>
+        <span>Chụp là ra bản kỹ thuật số cực nét. Không còn cảnh chồng chất giấy tờ nữa nhé!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="wave-divider"></div>
+<section class="pricing-section">
+  <p class="pricing-label">Giá gốc</p>
+  <p class="old-price">399.000đ</p>
+  <p class="new-price">199k</p>
+  <p class="new-price-sub">Mua 1 lần · Dùng mãi mãi 🙌</p>
+  <div class="discount-tag">Giảm 50% – Chỉ với mã của mình!</div>
+
+  <!-- BONUS -->
+  <div class="bonus-box">
+    <p class="bonus-title">🎁 Quà tặng kèm MIỄN PHÍ</p>
+    <p style="font-size:13px;opacity:.8;margin-bottom:12px;">Nhập mã của mình → nhận ngay <strong style="color:var(--yellow)">5 brush độc quyền</strong> không bán ở đâu khác!</p>
+    <div class="brush-list">
+      <span class="brush-chip">🌈 Rainbow Glow</span>
+      <span class="brush-chip">🌸 Sakura Ink</span>
+      <span class="brush-chip">⚡ Neon Splash</span>
+      <span class="brush-chip">🪄 Magic Dust</span>
+      <span class="brush-chip">🍂 Autumn Leaf</span>
+    </div>
+  </div>
+
+  <p style="font-size:13px;opacity:.7;margin-bottom:10px;">Mã giảm giá của mình:</p>
+  <div class="promo-code">JOONG50</div>
+
+  <!-- HOW TO USE -->
+  <div style="background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:14px;padding:16px;margin-bottom:20px;text-align:left;">
+    <p style="font-size:13px;font-weight:800;color:var(--yellow);margin-bottom:10px;">📲 Cách nhập mã – siêu đơn giản:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:flex-start;gap:10px;font-size:12px;opacity:.85;">
+        <span style="background:var(--coral);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">1</span>
+        <span>Tải app CollaNote miễn phí về iPad (bấm nút bên dưới)</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;font-size:12px;opacity:.85;">
+        <span style="background:var(--coral);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">2</span>
+        <span>Mở app → vào mục <strong style="color:#fff;">Premium</strong> (biểu tượng 👑)</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;font-size:12px;opacity:.85;">
+        <span style="background:var(--coral);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">3</span>
+        <span>Bấm <strong style="color:#fff;">Promotions</strong> ở góc dưới màn hình</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;font-size:12px;opacity:.85;">
+        <span style="background:var(--coral);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">4</span>
+        <span>Nhập mã <strong style="color:var(--yellow);">JOONG50</strong> → giảm 50% còn 199k + nhận 5 brush free 🎉</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="cta-btn" href="https://apps.apple.com/vn/app/collanote-ghi-ch%C3%BA-vi%E1%BA%BFt-tay/id1540956268?l=vi">📲 Tải CollaNote – Miễn phí!</a>
+  <p class="cta-note">* Sau khi tải, nhập mã JOONG50 trong mục Promotions để nhận ưu đãi</p>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <p class="section-title">💬 Cộng đồng nói gì?</p>
+
+  <div class="stars">★★★★★</div>
+  <p class="review-text">"Từ ngày dùng CollaNote, vở ghi chú của mình lên TikTok được 200k view. Không ai tin đây là ghi chú thật 😭✨"</p>
+  <p class="reviewer">— @study.with.linh</p>
+
+  <hr style="border:none;border-top:1px solid #eee;margin:14px 0">
+
+  <div class="stars">★★★★★</div>
+  <p class="review-text">"IELTS Reading của mình lên từ 6.0 lên 7.5 sau 3 tháng – một phần nhờ tính năng dịch trực tiếp trong note!"</p>
+  <p class="reviewer">— @hoangstudy.vlog</p>
+
+  <hr style="border:none;border-top:1px solid #eee;margin:14px 0">
+
+  <div class="stars">★★★★★</div>
+  <p class="review-text">"App xứng đáng từng đồng. Mua một lần dùng suốt đời, so với Notion hay GoodNotes thì CollaNote win hoàn toàn."</p>
+  <p class="reviewer">— @minh_ipad_notes</p>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency">
+  <p>⏰ Ưu đãi <strong>giảm 50%</strong> và <strong>5 brush miễn phí</strong> chỉ áp dụng với mã <strong>JOONG50</strong> trong mục Promotions.</p>
+  <p style="margin-top:6px">Không biết bao giờ hết – đừng để tiếc nhé! 🙈</p>
+</section>
+
+<div class="footer">CollaNote · App ghi chú dành cho iPad · Mua 1 lần, dùng mãi</div>
+
+</body>
+</html>
